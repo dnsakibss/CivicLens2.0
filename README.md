@@ -346,9 +346,10 @@ CivicLens 2.0 is a complete overhaul of the original, rebuilt and extended solo 
 - [Nazmus Sakib Sami](https://www.linkedin.com/in/nazmussakibsami/)
 - [MD. Firoj Koraishi Sourov](https://www.linkedin.com/in/md-firoj-koraishi-sourov-7279472a4/?skipRedirect=true)
 
-**CivicLens 2.0** — Updated and extended solo by:
+**CivicLens 2.0** — Updated and extended Me and Bushra by:
 
 - [Nazmus Sakib Sami](https://www.linkedin.com/in/nazmussakibsami/)
+- [Kanij Fatima Bushra](https://github.com/bushraaa-aa)
 
 ---
 
