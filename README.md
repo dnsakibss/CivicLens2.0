@@ -341,12 +341,12 @@ CivicLens 2.0 is a complete overhaul of the original, rebuilt and extended solo 
 
 ## 👥 Authors
 
-**CivicLens (v1)** — Built by:
+**CivicLens (v1)** - Built by:
 
 - [Nazmus Sakib Sami](https://www.linkedin.com/in/nazmussakibsami/)
 - [MD. Firoj Koraishi Sourov](https://www.linkedin.com/in/md-firoj-koraishi-sourov-7279472a4/?skipRedirect=true)
 
-**CivicLens 2.0** — Updated and extended Me and Bushra by:
+**CivicLens 2.0** - Updated and extended Sakib and Bushra by:
 
 - [Nazmus Sakib Sami](https://www.linkedin.com/in/nazmussakibsami/)
 - [Kanij Fatima Bushra](https://github.com/bushraaa-aa)
@@ -356,6 +356,7 @@ CivicLens 2.0 is a complete overhaul of the original, rebuilt and extended solo 
 ## 📄 License
 
 Copyright 2026 [Nazmus Sakib Sami](https://www.linkedin.com/in/nazmussakibsami/)
+Copyright 2026 [Kanij Fatima Bushra](https://github.com/bushraaa-aa)
 
 Licensed under the **Apache License, Version 2.0**. You may not use this project except in compliance with the License.
 
