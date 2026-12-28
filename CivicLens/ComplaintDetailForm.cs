@@ -41,9 +41,11 @@ namespace CivicLens
                 LoadMedia();
                 LoadTimeline();
                 ApplyEditMode();
+                btnChat.Visible = ChatAccess.IsAllowed(con, _complaintId, _currentUserId);
             }
             catch (Exception ex)
             {
+                btnChat.Visible = false;
                 MessageBox.Show("Failed to load complaint: " + ex.Message, "CivicLens");
             }
         }

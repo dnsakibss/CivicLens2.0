@@ -42,6 +42,15 @@ namespace CivicLens
         {
             try
             {
+                // Checked here as well as on the buttons, so no screen can open a chat it shouldn't.
+                if (!ChatAccess.IsAllowed(con, _complaintId, _currentUserId))
+                {
+                    MessageBox.Show("Only the people involved in this complaint can open its chat.",
+                        "CivicLens", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    Close();
+                    return;
+                }
+
                 lblComplaintBadge.Text = $"#{_complaintId:D4}";
                 lblChatTitle.Text = "Complaint Chat";
 
@@ -56,6 +65,7 @@ namespace CivicLens
             catch (Exception ex)
             {
                 MessageBox.Show("Chat load error: " + ex.Message, "CivicLens");
+                Close();
             }
         }
 
@@ -155,6 +165,8 @@ namespace CivicLens
         {
             try
             {
+                if (!ChatAccess.IsAllowed(con, _complaintId, _currentUserId)) return;
+
                 string sql = @"
                     SELECT m.MessageId, m.SentAt, u.FullName, r.RoleName,
                            m.SenderUserId, m.MessageText
@@ -334,6 +346,12 @@ namespace CivicLens
 
             try
             {
+                if (!ChatAccess.IsAllowed(con, _complaintId, _currentUserId))
+                {
+                    MessageBox.Show("You no longer have access to this chat.", "CivicLens");
+                    return;
+                }
+
                 string sql = @"
                     INSERT INTO ComplaintMessages (ComplaintId, SenderUserId, MessageText)
                     VALUES (@cid, @uid, @msg)";

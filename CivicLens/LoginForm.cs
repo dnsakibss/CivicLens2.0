@@ -125,6 +125,7 @@ namespace CivicLens
                 string sql = @"
                     SELECT TOP 1 
                         u.UserId,
+                        l.[Password] AS StoredPassword,
                         u.FullName,
                         u.ApprovalStatus,
                         u.IsActive,
@@ -134,17 +135,19 @@ namespace CivicLens
                     FROM Logins l
                     JOIN Users  u ON u.UserId = l.UserId
                     JOIN Roles  r ON r.RoleId = u.RoleId
-                    WHERE l.Username = @u AND l.[Password] = @p;";
+                    WHERE l.Username = @u;";
 
                 using (var da = new SqlDataAdapter(sql, con))
                 {
                     da.SelectCommand.Parameters.AddWithValue("@u", username);
-                    da.SelectCommand.Parameters.AddWithValue("@p", password);
 
                     var dt = new DataTable();
                     da.Fill(dt);
 
-                    if (dt.Rows.Count != 1)
+                    string stored = dt.Rows.Count == 1
+                        ? Convert.ToString(dt.Rows[0]["StoredPassword"]) : null;
+
+                    if (!PasswordHasher.Verify(password, stored))
                     {
                         MessageBox.Show("Wrong username or password!!", "Login", MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
@@ -161,6 +164,10 @@ namespace CivicLens
                             ? row[col].ToString() : d;
 
                     int userId = Convert.ToInt32(row["UserId"]);
+
+                    if (!PasswordHasher.IsHashed(stored))
+                        UpgradePlainTextPassword(userId, stored);
+
                     string fullName = TryStr("FullName", "User");
                     string role = TryStr("RoleName", "Citizen");
                     string approval = TryStr("ApprovalStatus", "Approved");
@@ -198,6 +205,36 @@ namespace CivicLens
             catch (Exception ex)
             {
                 MessageBox.Show("Login error: " + ex.Message, "Login");
+            }
+        }
+
+        /// <summary>
+        /// Replaces an old plain-text password with its hash after a correct login.
+        /// </summary>
+        private void UpgradePlainTextPassword(int userId, string plainText)
+        {
+            try
+            {
+                using (var cmd = new SqlCommand(
+                    "UPDATE Logins SET [Password] = @hash WHERE UserId = @id AND [Password] = @old", con))
+                {
+                    cmd.Parameters.AddWithValue("@hash", PasswordHasher.Hash(plainText));
+                    cmd.Parameters.AddWithValue("@id", userId);
+                    cmd.Parameters.AddWithValue("@old", plainText);
+                    con.Open();
+                    cmd.ExecuteNonQuery();
+                }
+            }
+            catch (SqlException ex)
+            {
+                // Don't block a correct login, but say why the password is still plain text.
+                MessageBox.Show(
+                    "Your password could not be secured. Ask the admin to run database/001-widen-password-column.sql.\n\n" + ex.Message,
+                    "Login", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            finally
+            {
+                if (con.State == ConnectionState.Open) con.Close();
             }
         }
 

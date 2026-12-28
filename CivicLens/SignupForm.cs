@@ -67,14 +67,19 @@ namespace CivicLens
                     "FROM Roles r WHERE r.RoleName = '" + Escape(role) + "'; " +
                     "SELECT CAST(SCOPE_IDENTITY() AS INT);";
 
-                SqlCommand cmdInsertUser = new SqlCommand(insertUser, con);
+                string passwordHash = PasswordHasher.Hash(password);
+
+                // One transaction, so a failed login insert can't leave a user without a login.
                 con.Open();
+                SqlTransaction tx = con.BeginTransaction();
+
+                SqlCommand cmdInsertUser = new SqlCommand(insertUser, con, tx);
                 object newIdObj = cmdInsertUser.ExecuteScalar();
-                con.Close();
 
                 int newUserId = (newIdObj == null || newIdObj == DBNull.Value) ? 0 : Convert.ToInt32(newIdObj);
                 if (newUserId <= 0)
                 {
+                    con.Close();
                     MessageBox.Show("Failed to create user. (Check if the selected role exists.)",
                         "Signup", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
@@ -83,11 +88,14 @@ namespace CivicLens
                
                 string insertLogin =
                     "INSERT INTO Logins(UserId, Username, Password, IsLocked) " +
-                    "VALUES (" + newUserId + ", '" + Escape(username) + "', '" + Escape(password) + "', 0)";
+                    "VALUES (@userId, @username, @passwordHash, 0)";
 
-                SqlCommand cmdInsertLogin = new SqlCommand(insertLogin, con);
-                con.Open();
+                SqlCommand cmdInsertLogin = new SqlCommand(insertLogin, con, tx);
+                cmdInsertLogin.Parameters.AddWithValue("@userId", newUserId);
+                cmdInsertLogin.Parameters.AddWithValue("@username", username);
+                cmdInsertLogin.Parameters.AddWithValue("@passwordHash", passwordHash);
                 int rows = cmdInsertLogin.ExecuteNonQuery();
+                if (rows > 0) tx.Commit();
                 con.Close();
 
                 if (rows > 0)

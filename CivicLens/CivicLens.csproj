@@ -148,6 +148,8 @@
     <Compile Include="PoliceAssignedComplaintsForm.Designer.cs">
       <DependentUpon>PoliceAssignedComplaintsForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="ChatAccess.cs" />
+    <Compile Include="PasswordHasher.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SignupForm.cs">

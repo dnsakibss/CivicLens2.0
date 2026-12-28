@@ -151,7 +151,7 @@ namespace CivicLens
             
             if (_hasPassword)
             {
-                var entered = (txtPassword.Text ?? "").Trim();
+                var entered = txtPassword.Text ?? "";
                 if (entered.Length == 0)
                 {
                     MessageBox.Show("Please enter your current password to confirm edits.", "CivicLens",
@@ -170,7 +170,7 @@ namespace CivicLens
                         return;
                     }
 
-                    if (!string.Equals(entered, dbPw, StringComparison.Ordinal))
+                    if (!PasswordHasher.Verify(entered, dbPw))
                     {
                         MessageBox.Show("Incorrect password! Profile update cancelled.", "CivicLens",
                             MessageBoxButtons.OK, MessageBoxIcon.Error);
