@@ -9,7 +9,7 @@ namespace CivicLens
     {
        
         SqlConnection con = new SqlConnection(
-            "Data Source=LAPTOP-368QC6MP\\SQLEXPRESS;Initial Catalog=CivicLensDB;Integrated Security=True;");
+            Db.ConnectionString);
 
         public SignupForm()
         {

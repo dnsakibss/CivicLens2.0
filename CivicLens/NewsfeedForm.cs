@@ -10,7 +10,7 @@ namespace CivicLens
     public partial class NewsfeedForm : Form
     {
         private readonly SqlConnection con = new SqlConnection(
-            "Data Source=LAPTOP-368QC6MP\\SQLEXPRESS;Initial Catalog=CivicLensDB;Integrated Security=True;");
+            Db.ConnectionString);
 
         private readonly int _userId;
         private readonly string _fullName;

@@ -11,7 +11,7 @@ namespace CivicLens
     public partial class UpdatePasswordForm : Form
     {
         private readonly SqlConnection _con =
-            new SqlConnection("Data Source=LAPTOP-368QC6MP\\SQLEXPRESS;Initial Catalog=CivicLensDB;Integrated Security=True;");
+            new SqlConnection(Db.ConnectionString);
 
         private readonly UpdatePasswordMode _mode;
         private readonly int _currentUserId;

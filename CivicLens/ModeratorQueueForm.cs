@@ -11,7 +11,7 @@ namespace CivicLens
         private readonly int _currentUserId; 
         
         SqlConnection con = new SqlConnection(
-            "Data Source=LAPTOP-368QC6MP\\SQLEXPRESS;Initial Catalog=CivicLensDB;Integrated Security=True;");
+            Db.ConnectionString);
 
         
         public ModeratorQueueForm(int currentUserId)

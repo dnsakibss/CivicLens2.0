@@ -9,7 +9,7 @@ namespace CivicLens
     public partial class ViewProfileForm : Form
     {
         private readonly SqlConnection _con =
-            new SqlConnection("Data Source=LAPTOP-368QC6MP\\SQLEXPRESS;Initial Catalog=CivicLensDB;Integrated Security=True;");
+            new SqlConnection(Db.ConnectionString);
 
         private readonly int _userId;
         private readonly string _fullNameHint;

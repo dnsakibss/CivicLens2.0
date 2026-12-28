@@ -8,7 +8,7 @@ namespace CivicLens
     public partial class MyComplaintsForm : Form
     {
         private readonly SqlConnection con =
-            new SqlConnection("Data Source=LAPTOP-368QC6MP\\SQLEXPRESS;Initial Catalog=CivicLensDB;Integrated Security=True;");
+            new SqlConnection(Db.ConnectionString);
 
         private readonly int _currentUserId;
         private const string Placeholder = "Search by title or status...";
