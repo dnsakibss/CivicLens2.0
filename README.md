@@ -34,6 +34,7 @@
 - New user self-registration with full name, email, phone, address, and role selection
 - All new registrations are placed in **Pending** status and require admin approval before login
 - Duplicate username check enforced at signup
+- Passwords stored as salted PBKDF2-SHA256 hashes
 - Separate `Logins` table for credentials, `Users` table for profile data
 
 ### 👤 User Profiles
@@ -136,7 +137,7 @@ Every user lands on a shared Dashboard that shows a personalised welcome message
 
 ### 💬 Per-Complaint Chat
 
-- Every complaint has its own chat thread accessible to the assigned officer/journalist and the submitting citizen
+- Every complaint has its own chat thread accessible only to the assigned officer/journalist, the submitting citizen, admins and moderators
 - Messages stored in `ComplaintMessages` table with sender ID, receiver ID, and timestamp
 - **Auto-refresh timer** — polls the database every few seconds for new messages, updating `_lastMessageId` to fetch only new ones
 - Role-aware display: messages are styled differently based on sender role
@@ -248,14 +249,17 @@ Every user lands on a shared Dashboard that shows a personalised welcome message
    - Import `CivicLensDB.bacpac`:
      `Right-click Databases → Import Data-tier Application → select CivicLensDB.bacpac`
 
-3. **Update the connection string**
+3. **Widen the password column**
+   - Run [`database/001-widen-password-column.sql`](database/001-widen-password-column.sql) in SSMS. Passwords are stored as PBKDF2 hashes, which need more room. Existing accounts keep working, and each old password is hashed at that user's next login.
+
+4. **Update the connection string**
    - Open each `.cs` form file and replace the connection string with your SQL Server instance name:
      ```csharp
      new SqlConnection("Data Source=YOUR_SERVER\\SQLEXPRESS;Initial Catalog=CivicLensDB;Integrated Security=True;");
      ```
    - The connection string appears at the top of every form file.
 
-4. **Build and run**
+5. **Build and run**
    - Open `CivicLens.sln` in Visual Studio
    - Press `F5` or click **Start**
 

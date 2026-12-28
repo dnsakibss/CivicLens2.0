@@ -111,7 +111,7 @@ namespace CivicLens
 
                 if (_mode == UpdatePasswordMode.Change)
                 {
-                    string current = txtCurrentPassword.Text.Trim();
+                    string current = txtCurrentPassword.Text;
                     if (string.IsNullOrWhiteSpace(current))
                     {
                         MessageBox.Show("Current password is required.", "CivicLens");
@@ -178,7 +178,7 @@ namespace CivicLens
                 _con.Close();
 
                 string stored = obj == null ? "" : Convert.ToString(obj);
-                return string.Equals(stored, current);
+                return PasswordHasher.Verify(current, stored);
             }
         }
 
@@ -187,7 +187,7 @@ namespace CivicLens
             string sql = "UPDATE Logins SET [Password] = @p WHERE UserId = @id";
             using (var cmd = new SqlCommand(sql, _con))
             {
-                cmd.Parameters.AddWithValue("@p", newPw);
+                cmd.Parameters.AddWithValue("@p", PasswordHasher.Hash(newPw));
                 cmd.Parameters.AddWithValue("@id", userId);
                 _con.Open();
                 cmd.ExecuteNonQuery();

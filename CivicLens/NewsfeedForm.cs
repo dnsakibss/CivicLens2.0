@@ -220,45 +220,12 @@ namespace CivicLens
 
         private bool CanAccessChat(int complaintId)
         {
-            if (_role == "Admin" || _role == "Moderator")
-                return true;
-
             try
             {
-                const string sql = @"
-                    SELECT 1 WHERE
-                        EXISTS (
-                            SELECT 1 FROM Complaints
-                            WHERE ComplaintId = @cid
-                              AND CreatedByUserId = @uid
-                        )
-                        OR EXISTS (
-                            SELECT 1 FROM Assignments
-                            WHERE ComplaintId = @cid
-                              AND AssigneeUserId = @uid
-                              AND IsActive = 1
-                        )";
-
-                using (var cmd = new SqlCommand(sql, con))
-                {
-                    cmd.Parameters.AddWithValue("@cid", complaintId);
-                    cmd.Parameters.AddWithValue("@uid", _userId);
-
-                    if (con.State != ConnectionState.Open)
-                        con.Open();
-
-                    var result = cmd.ExecuteScalar();
-
-                    con.Close();
-
-                    return result != null;
-                }
+                return ChatAccess.IsAllowed(con, complaintId, _userId);
             }
-            catch
+            catch (SqlException)
             {
-                if (con.State == ConnectionState.Open)
-                    con.Close();
-
                 return false;
             }
         }
