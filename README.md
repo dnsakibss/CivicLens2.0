@@ -223,7 +223,7 @@ Every user lands on a shared Dashboard that shows a personalised welcome message
 | Database | Microsoft SQL Server (SQL Express) |
 | Data Access | ADO.NET (`System.Data.SqlClient`) |
 | IDE | Visual Studio 2019+ |
-| DB Backup Format | `.bacpac` (SQL Server / Azure compatible) |
+| DB Setup | `database/setup.sql` |
 
 ---
 
@@ -244,24 +244,28 @@ Every user lands on a shared Dashboard that shows a personalised welcome message
    cd CivicLens
    ```
 
-2. **Restore the database**
-   - Open **SQL Server Management Studio (SSMS)**
-   - Import `CivicLensDB.bacpac`:
-     `Right-click Databases → Import Data-tier Application → select CivicLensDB.bacpac`
+2. **Create the database**
+   - Open [`database/setup.sql`](database/setup.sql) in **SQL Server Management Studio (SSMS)** and press **Execute**
+   - It creates `CivicLensDB` with its tables, stored procedures and made-up demo data. If `CivicLensDB` already exists, it changes nothing.
 
-3. **Widen the password column**
-   - Run [`database/001-widen-password-column.sql`](database/001-widen-password-column.sql) in SSMS. Passwords are stored as PBKDF2 hashes, which need more room. Existing accounts keep working, and each old password is hashed at that user's next login.
+3. **Check the server name**
+   - The app connects to `.\SQLEXPRESS`. If your SQL Server instance has another name, change `Data Source` in `CivicLens/App.config`.
 
-4. **Update the connection string**
-   - Open each `.cs` form file and replace the connection string with your SQL Server instance name:
-     ```csharp
-     new SqlConnection("Data Source=YOUR_SERVER\\SQLEXPRESS;Initial Catalog=CivicLensDB;Integrated Security=True;");
-     ```
-   - The connection string appears at the top of every form file.
-
-5. **Build and run**
+4. **Build and run**
    - Open `CivicLens.sln` in Visual Studio
    - Press `F5` or click **Start**
+
+### Demo accounts
+
+All demo accounts use the password `Demo1234`. They are for trying the app on your own computer only.
+
+| Username | Role |
+|---|---|
+| `admin` | Admin |
+| `moderator` | Moderator |
+| `police` | Police |
+| `journalist` | Journalist |
+| `citizen`, `citizen2` | Citizen |
 
 ---
 
@@ -270,9 +274,12 @@ Every user lands on a shared Dashboard that shows a personalised welcome message
 ```
 CivicLens/
 ├── CivicLens.sln
+├── database/
+│   └── setup.sql                           # Tables, stored procedures and demo data
 └── CivicLens/
     ├── Program.cs                          # Entry point
-    ├── App.config
+    ├── App.config                          # Database connection string
+    ├── Db.cs                               # Reads the connection string
     │
     ├── — Auth & Registration —
     ├── LoginForm.cs                        # Login, show/hide password, role routing
@@ -310,7 +317,6 @@ CivicLens/
     ├── AdminCategoriesForm.cs              # CRUD categories (schema-adaptive, safe delete)
     ├── AdminLocationsForm.cs               # CRUD District / City / Area hierarchy
     │
-    ├── CivicLensDB.bacpac                  # Full database backup
     └── Properties/                         # Assembly info, resources, settings
 ```
 

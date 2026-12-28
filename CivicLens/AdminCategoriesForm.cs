@@ -10,7 +10,7 @@ namespace CivicLens
     public partial class AdminCategoriesForm : Form
     {
         private readonly SqlConnection con =
-            new SqlConnection("Data Source=LAPTOP-368QC6MP\\SQLEXPRESS;Initial Catalog=CivicLensDB;Integrated Security=True;");
+            new SqlConnection(Db.ConnectionString);
 
         private int _editingCategoryId = 0;
 

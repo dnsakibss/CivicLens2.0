@@ -13,7 +13,7 @@ namespace CivicLens
         private string _photoPath;
 
         private readonly SqlConnection _con =
-            new SqlConnection("Data Source=LAPTOP-368QC6MP\\SQLEXPRESS;Initial Catalog=CivicLensDB;Integrated Security=True;");
+            new SqlConnection(Db.ConnectionString);
 
         private bool _hasFullName, _hasEmail, _hasPhone, _hasPassword;
         private string _addressCol; 

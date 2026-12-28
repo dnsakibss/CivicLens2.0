@@ -10,7 +10,7 @@ namespace CivicLens
     public partial class LoginForm : Form
     {
         private readonly SqlConnection con = new SqlConnection(
-            "Data Source=LAPTOP-368QC6MP\\SQLEXPRESS;Initial Catalog=CivicLensDB;Integrated Security=True;");
+            Db.ConnectionString);
 
         // Tracks the current dashboard so we never stack handlers
         private DashboardForm _currentDash = null;
@@ -229,7 +229,7 @@ namespace CivicLens
             {
                 // Don't block a correct login, but say why the password is still plain text.
                 MessageBox.Show(
-                    "Your password could not be secured. Ask the admin to run database/001-widen-password-column.sql.\n\n" + ex.Message,
+                    "Your password is still stored as plain text, because it could not be updated.\n\n" + ex.Message,
                     "Login", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             finally

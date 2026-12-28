@@ -11,7 +11,7 @@ namespace CivicLens
     {
         // ⬇️ Change instance if needed
         SqlConnection con = new SqlConnection(
-            "Data Source=LAPTOP-368QC6MP\\SQLEXPRESS;Initial Catalog=CivicLensDB;Integrated Security=True;");
+            Db.ConnectionString);
 
         private int adminUserId = 1; // fallback (better: pass the real admin id from Dashboard)
 
