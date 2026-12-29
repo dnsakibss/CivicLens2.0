@@ -11,7 +11,7 @@
 
 **CivicLens** is a desktop application that bridges the gap between citizens and local authorities. Citizens can submit complaints about civic issues (infrastructure, safety, public services, etc.), track their resolution, and engage with a community newsfeed. Authorities across multiple roles: Admin, Moderator, Police, and Journalist. Each get a tailored dashboard to manage, investigate, and report on those issues.
 
-**CivicLens 2.0** is a major solo update with a fully redesigned UI, real-time per-complaint chat, media attachment support, a paginated newsfeed with comments, expanded role system, and significant admin tooling improvements.
+**CivicLens 2.0** is a major duo update with a fully redesigned UI, real-time per-complaint chat, media attachment support, a paginated newsfeed with comments, expanded role system, and significant admin tooling improvements.
 
 ---
 
